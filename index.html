@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sacred Garden</title>
+
+<!-- ================= FONTS ================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Ovo&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ROOT VARIABLES — COLOR PALETTE
+============================================================ */
+:root{
+  --cream:#f9f0e0;
+  --gold:#a67d2b;
+  --gold-light:#b48c3d;
+  --brown:#6c513f;
+  --brown-soft:#846f61;
+  --wine:#5A0F1B;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'Cormorant Garamond', Georgia, serif;
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+
+img{max-width:100%;display:block;}
+
+/* ============================================================
+   LAYOUT WRAP
+============================================================ */
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+  padding:0 24px;
+  text-align:center;
+}
+
+section{
+  padding:70px 0;
+}
+
+@media (max-width:600px){
+  section{padding:52px 0;}
+}
+
+/* ============================================================
+   REVEAL ANIMATION (scroll-in)
+============================================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+.reveal.in{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ============================================================
+   ENVELOPE OVERLAY (opening)
+============================================================ */
+#envelopeOverlay{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:var(--cream);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:opacity 1.4s ease;
+}
+#envelopeOverlay.hide-overlay{
+  opacity:0;
+  pointer-events:none;
+}
+.envelope-inner{
+  position:relative;
+  width:100%;
+  max-width:440px;
+  padding:0 20px;
+}
+.envelope-inner img{
+  width:100%;
+  max-width:440px;
+  margin:0 auto;
+}
+.tap-block{
+  position:absolute;
+  bottom:22%;
+  left:0;
+  right:0;
+  text-align:center;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.tap-block.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.tap-chevron{
+  width:12px;
+  height:12px;
+  border-right:1px solid rgba(140,100,60,.75);
+  border-bottom:1px solid rgba(140,100,60,.75);
+  transform:rotate(45deg);
+  margin:0 auto 10px;
+  animation:chevronPulse 1.6s ease-in-out infinite;
+}
+.tap-label{
+  font-family:'Cinzel', Georgia, serif;
+  font-size:11px;
+  letter-spacing:0.26em;
+  color:rgba(140,100,60,.75);
+  animation:tapPulse 1.8s ease-in-out infinite;
+}
+@keyframes chevronPulse{
+  0%,100%{opacity:.4;}
+  50%{opacity:1;}
+}
+@keyframes tapPulse{
+  0%,100%{opacity:.5; letter-spacing:0.26em;}
+  50%{opacity:1; letter-spacing:0.34em;}
+}
+
+/* ============================================================
+   VIDEO INTRO SEQUENCE
+============================================================ */
+#videoContainer{
+  position:fixed;
+  inset:0;
+  z-index:100000;
+  background:#000;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.4s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#videoContainer.show-video{
+  opacity:1;
+  pointer-events:all;
+}
+#introVideo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ============================================================
+   FLOATING AUDIO BUTTON
+============================================================ */
+#audioBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:var(--wine);
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+  z-index:2147483647;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity 0.3s ease;
+  border:none;
+}
+#audioBtn svg{
+  width:22px;
+  height:22px;
+  fill:#fff;
+}
+#audioBtn.visible{
+  visibility:visible;
+  opacity:1;
+}
+#iconPlay{display:none;}
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+#hero{
+  padding-top:90px;
+}
+.eyebrow{
+  font-family:'Cinzel', Georgia, serif;
+  color:var(--gold);
+  font-size:26px;
+  letter-spacing:0.05em;
+  margin-bottom:14px;
+}
+.hero-date{
+  font-family:'Cinzel', Georgia, serif;
+  font-weight:600;
+  font-size:20px;
+  color:var(--gold);
+  letter-spacing:0.1em;
+  margin-bottom:34px;
+}
+.couple-names{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-style:italic;
+  font-weight:500;
+  color:var(--gold);
+  font-size:76px;
+  line-height:1.15;
+  margin-bottom:40px;
+}
+.couple-names .amp{
+  font-size:40px;
+  display:block;
+  margin:4px 0;
+}
+.scroll-label{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  color:var(--gold);
+  font-size:26px;
+  margin-bottom:8px;
+}
+.scroll-chevron{
+  width:24px;
+  height:15px;
+  margin:0 auto 40px;
+  animation:bob 1.4s ease-in-out infinite;
+}
+@keyframes bob{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(6px);}
+}
+.swans-video{
+  max-width:280px;
+  margin:0 auto 40px;
+  width:100%;
+}
+.flower-row{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.flower-row img{
+  width:200px;
+}
+.hero-ornament{
+  max-width:120px;
+  margin:0 auto;
+  opacity:0.9;
+}
+
+/* ============================================================
+   VERSES / PRAYER SECTION
+============================================================ */
+.bismillah{
+  font-family:'Amiri', serif;
+  color:var(--gold);
+  font-size:34px;
+  direction:rtl;
+  margin-bottom:30px;
+}
+.verse-text{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-style:italic;
+  font-weight:500;
+  color:var(--gold);
+  font-size:38px;
+  line-height:1.4;
+  margin-bottom:40px;
+}
+.welcome-text{
+  font-weight:400;
+  color:var(--brown);
+  font-size:21px;
+  max-width:430px;
+  margin:0 auto;
+  line-height:1.6;
+}
+.divider-img{
+  max-width:180px;
+  margin:40px auto 0;
+  opacity:0.85;
+}
+
+/* ============================================================
+   COUNTDOWN SECTION
+============================================================ */
+.section-title{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  color:var(--gold);
+  font-size:41px;
+  margin-bottom:36px;
+}
+.countdown-ornament-top,
+.countdown-ornament-bottom{
+  max-width:110px;
+  margin:0 auto 24px;
+  opacity:0.85;
+}
+.countdown-ornament-bottom{
+  margin:24px auto 0;
+}
+.countdown-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:6px;
+}
+.count-block{
+  min-width:70px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.count-num-wrap{
+  height:60px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.count-num,
+.count-sep{
+  font-family:'Ovo', Georgia, serif;
+  font-size:46px;
+  background:linear-gradient(105deg,#B48C3D 0%,#B48C3D 25%,#cda95a 46%,#d8ba72 52%,#cda95a 58%,#B48C3D 75%,#B48C3D 100%);
+  background-size:300% 100%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 4.5s linear infinite;
+}
+@keyframes shimmer{
+  0%{background-position:0% 0;}
+  100%{background-position:300% 0;}
+}
+.count-label{
+  font-family:'Ovo', Georgia, serif;
+  font-size:19px;
+  opacity:0.85;
+  color:var(--brown);
+  margin-top:6px;
+}
+.count-sep{
+  display:flex;
+  align-items:center;
+  height:60px;
+  padding:0 2px;
+}
+.see-you-there{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:38px;
+}
+
+/* ============================================================
+   LOCATION SECTION
+============================================================ */
+.venue-text{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  color:var(--brown);
+  font-size:22px;
+  max-width:440px;
+  margin:0 auto 30px;
+  line-height:1.5;
+}
+.map-frame-wrap{
+  position:relative;
+  max-width:360px;
+  margin:0 auto;
+}
+.map-frame-wrap iframe{
+  width:100%;
+  max-width:360px;
+  height:250px;
+  border:1px solid var(--gold);
+  display:block;
+}
+.map-deco{
+  position:absolute;
+  inset:-8px;
+  pointer-events:none;
+  width:calc(100% + 16px);
+  height:calc(100% + 16px);
+}
+
+/* ============================================================
+   RSVP SECTION
+============================================================ */
+.rsvp-copy{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  color:var(--brown);
+  font-size:21px;
+  max-width:430px;
+  margin:0 auto 34px;
+  line-height:1.6;
+}
+.wax-seal{
+  width:130px;
+  margin:0 auto;
+  cursor:pointer;
+  transition:transform 0.3s ease;
+}
+.wax-seal:hover{
+  transform:scale(1.05);
+}
+.click-open{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:24px;
+  margin-top:16px;
+}
+
+/* ============================================================
+   RSVP MODAL
+============================================================ */
+#rsvpModal{
+  position:fixed;
+  inset:0;
+  z-index:200000;
+  background:rgba(50,35,25,0.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#rsvpModal.open{
+  display:flex;
+}
+.modal-content{
+  background:var(--cream);
+  max-width:460px;
+  width:100%;
+  max-height:88vh;
+  overflow-y:auto;
+  border-radius:6px;
+  padding:36px 30px;
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.modal-close{
+  position:absolute;
+  top:14px;
+  right:18px;
+  font-size:26px;
+  color:var(--brown-soft);
+  cursor:pointer;
+  background:none;
+  border:none;
+  line-height:1;
+}
+.modal-title{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  color:var(--gold);
+  font-size:32px;
+  margin-bottom:6px;
+}
+.modal-subtitle{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-style:italic;
+  color:var(--brown-soft);
+  font-size:17px;
+  margin-bottom:26px;
+}
+.form-group{
+  text-align:left;
+  margin-bottom:20px;
+}
+.form-group label{
+  display:block;
+  font-family:'Cinzel', Georgia, serif;
+  font-size:12px;
+  letter-spacing:0.06em;
+  color:var(--brown);
+  margin-bottom:8px;
+  text-transform:uppercase;
+}
+.form-group input[type="text"],
+.form-group input[type="number"]{
+  width:100%;
+  padding:10px 12px;
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-size:18px;
+  border:1px solid var(--gold-light);
+  background:#fff;
+  border-radius:4px;
+  color:var(--brown);
+}
+.radio-options label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-size:18px;
+  text-transform:none;
+  letter-spacing:normal;
+  margin-bottom:8px;
+  color:var(--brown);
+}
+.checkbox-line{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.checkbox-line input{
+  width:18px;
+  height:18px;
+}
+.helper-text{
+  font-size:14px;
+  color:var(--brown-soft);
+  margin-top:6px;
+  font-style:italic;
+}
+#childrenNamesWrap{
+  display:none;
+  margin-top:12px;
+}
+.submit-btn{
+  width:100%;
+  padding:14px;
+  background:var(--wine);
+  color:#fff;
+  border:none;
+  border-radius:4px;
+  font-family:'Cinzel', Georgia, serif;
+  font-size:14px;
+  letter-spacing:0.1em;
+  cursor:pointer;
+  margin-top:10px;
+  transition:opacity 0.2s ease;
+}
+.submit-btn:hover{
+  opacity:0.9;
+}
+#thankYouMessage{
+  display:none;
+  text-align:center;
+  padding:20px 0;
+}
+#thankYouMessage img{
+  max-width:100%;
+  border-radius:6px;
+  margin-bottom:20px;
+}
+#thankYouMessage p{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:28px;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{
+  padding:40px 0 90px;
+  text-align:center;
+}
+.footer-ornament{
+  max-width:100px;
+  margin:0 auto 20px;
+  opacity:0.85;
+}
+.footer-text{
+  font-style:italic;
+  color:var(--brown-soft);
+  font-size:18px;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:600px){
+  .couple-names{font-size:54px;}
+  .verse-text{font-size:30px;}
+  .section-title{font-size:32px;}
+  .count-num,.count-sep{font-size:34px;}
+  .count-block{min-width:56px;}
+  .flower-row img{width:130px;}
+  .hero-ornament,.divider-img,.footer-ornament,.countdown-ornament-top,.countdown-ornament-bottom{max-width:90px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     BACKGROUND AUDIO
+============================================================ -->
+<audio id="weiAudio" loop>
+  <source src="https://pub-4dc8201144ca418fb604349c73e8c724.r2.dev/Einaudi_ Divenire (1) (1).mp3" type="audio/mp3">
+</audio>
+
+<!-- ============================================================
+     ENVELOPE OVERLAY
+============================================================ -->
+<div id="envelopeOverlay">
+  <div class="envelope-inner">
+    <img src="https://pub-96ce671efbac4dbfbc89b044c631a913.r2.dev/ChatGPT Image Jun 23%2C 2026%2C 04_40_29 PM.png" alt="Envelope">
+    <div class="tap-block" id="tapBlock">
+      <div class="tap-chevron"></div>
+      <div class="tap-label">Tap to open</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     VIDEO INTRO
+============================================================ -->
+<div id="videoContainer">
+  <video id="introVideo" muted playsinline preload="auto">
+    <source src="https://pub-96ce671efbac4dbfbc89b044c631a913.r2.dev/1782224012851.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- ============================================================
+     FLOATING AUDIO BUTTON
+============================================================ -->
+<button id="audioBtn" aria-label="Toggle music">
+  <svg id="iconPause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+  <svg id="iconPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+</button>
+
+<!-- ============================================================
+     MAIN CONTENT
+============================================================ -->
+<div class="wrap">
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+    <div class="eyebrow reveal">Engagement Day</div>
+    <div class="hero-date reveal">05.08.26</div>
+    <h1 class="couple-names reveal">Yassen<span class="amp">&amp;</span>Shahd</h1>
+    <div class="scroll-label reveal">Scroll down</div>
+    <svg class="scroll-chevron reveal" viewBox="0 0 25 15.86"><path fill="none" stroke="#937100" stroke-width="1" stroke-linecap="round" d="M1.0092 1.008C4.3691 5.4431 9.1402 9.565 12.5 14C16.8007 9.565 19.6901 5.4431 23.9908 1.008"/></svg>
+    <video class="swans-video reveal" autoplay muted loop playsinline>
+      <source src="https://pub-4dc8201144ca418fb604349c73e8c724.r2.dev/Swans2.mov" type="video/mp4">
+    </video>
+    <div class="flower-row reveal">
+      <img src="https://static.tildacdn.net/tild6639-3363-4136-a234-356639363561/noroot.png" alt="Flower">
+      <img src="https://static.tildacdn.net/tild3764-3461-4436-a562-636534643333/noroot.png" alt="Flower">
+    </div>
+    <img class="hero-ornament reveal" src="https://static.tildacdn.net/tild3336-3462-4961-a332-613731663665/623915249_2629494717.png" alt="Ornament">
+  </section>
+
+  <!-- VERSES / PRAYER SECTION -->
+  <section id="verses">
+    <div class="bismillah reveal">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="verse-text reveal">Two Souls<br>One destiny<br>A Lifetime written by Allah</div>
+    <p class="welcome-text reveal">Dear Friends and Family<br>Join us for an evening of love, laughter, duas, and unforgettable memories as we begin our forever.</p>
+    <img class="divider-img reveal" src="https://static.tildacdn.net/tild3438-6238-4236-b537-366632636138/noroot.png" alt="Divider">
+  </section>
+
+  <!-- COUNTDOWN SECTION -->
+  <section id="countdown">
+    <img class="countdown-ornament-top reveal" src="https://static.tildacdn.net/tild6638-3365-4663-b834-363436333136/noroot.png" alt="Ornament">
+    <div class="section-title reveal">The Celebration Begins In</div>
+    <div id="countdownContainer" class="reveal">
+      <div class="countdown-wrap">
+        <div class="count-block">
+          <div class="count-num-wrap"><span class="count-num" id="cd-days">00</span></div>
+          <div class="count-label">Days</div>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-block">
+          <div class="count-num-wrap"><span class="count-num" id="cd-hours">00</span></div>
+          <div class="count-label">Hours</div>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-block">
+          <div class="count-num-wrap"><span class="count-num" id="cd-minutes">00</span></div>
+          <div class="count-label">Minutes</div>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-block">
+          <div class="count-num-wrap"><span class="count-num" id="cd-seconds">00</span></div>
+          <div class="count-label">Seconds</div>
+        </div>
+      </div>
+    </div>
+    <img class="countdown-ornament-bottom reveal" src="https://static.tildacdn.net/tild3633-3739-4961-b135-306530633566/noroot.png" alt="Ornament">
+  </section>
+
+  <!-- LOCATION SECTION -->
+  <section id="location">
+    <div class="section-title reveal">Location</div>
+    <p class="venue-text reveal">Queen's Hall — R8XW+6G8, Street 10, Helwan Sharkeya, Helwan, Cairo Governorate 4037005</p>
+    <div class="map-frame-wrap reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d514.4156811358619!2d31.34610263065614!3d29.848050045446335!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145836ae255280bf%3A0x4cc5ace4ebf6ddb3!2sQueen&#39;s%20Hall!5e0!3m2!1sen!2seg!4v1784326843002!5m2!1sen!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <img class="map-deco" src="https://static.tildacdn.net/tild3830-3566-4961-a334-666539356637/Rectangle_270.svg" alt="">
+    </div>
+  </section>
+
+  <!-- RSVP SECTION -->
+  <section id="rsvp">
+    <div class="section-title reveal">Confirm Your Attendance</div>
+    <p class="rsvp-copy reveal">To help us prepare for a joyful celebration, kindly confirm your attendance.</p>
+    <img class="wax-seal reveal" id="waxSealBtn" src="https://static.tildacdn.net/tild6638-6565-4665-a361-653962303137/wax_seal_1.png" alt="Open RSVP form">
+    <div class="click-open reveal">Click to open</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img class="footer-ornament reveal" src="https://static.tildacdn.net/tild3732-6364-4131-b837-353363666335/623915249_2629494717.png" alt="Ornament">
+    <div class="footer-text reveal">Yassen and Shahd</div>
+  </footer>
+
+</div>
+
+<!-- ============================================================
+     RSVP MODAL
+============================================================ -->
+<div id="rsvpModal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+    <div id="rsvpFormWrap">
+      <div class="modal-title">Confirm Your Attendance</div>
+      <div class="modal-subtitle">Please RSVP before August 09</div>
+
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label for="guestName">Your name</label>
+          <input type="text" id="guestName" name="guestName" required>
+        </div>
+
+        <div class="form-group">
+          <label>Will you be attending?</label>
+          <div class="radio-options">
+            <label><input type="radio" name="attending" value="Accepts with pleasure" required> Accepts with pleasure</label>
+            <label><input type="radio" name="attending" value="Declines with regret"> Declines with regret</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guestCount">Number of Guests Attending</label>
+          <input type="number" id="guestCount" name="guestCount" min="0" value="1">
+        </div>
+
+        <div class="form-group">
+          <label for="dancingSong">A Song That Gets You Dancing</label>
+          <input type="text" id="dancingSong" name="dancingSong">
+        </div>
+
+        <div class="form-group">
+          <label>Children Attending</label>
+          <div class="checkbox-line">
+            <input type="checkbox" id="childrenAttending" name="childrenAttending">
+            <label for="childrenAttending" style="text-transform:none;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;margin:0;">Yes</label>
+          </div>
+          <div class="helper-text">Please include names and ages.</div>
+          <div id="childrenNamesWrap">
+            <input type="text" id="childrenNames" name="childrenNames" placeholder="e.g. Layla (6), Omar (9)" style="width:100%;padding:10px 12px;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;border:1px solid var(--gold-light);background:#fff;border-radius:4px;color:var(--brown);">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+
+    <div id="thankYouMessage">
+      <img src="https://static.tildacdn.net/tild6235-3237-4230-b632-326437376662/pexels-vinicius-quar.jpg" alt="">
+      <p>Hope to see you there!</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   JS BLOCK 1: INTRO SEQUENCE (envelope -> video -> reveal audio btn)
+================================================================ */
+(function(){
+  const overlay = document.getElementById('envelopeOverlay');
+  const tapBlock = document.getElementById('tapBlock');
+  const videoContainer = document.getElementById('videoContainer');
+  const introVideo = document.getElementById('introVideo');
+  const audio = document.getElementById('weiAudio');
+  const audioBtn = document.getElementById('audioBtn');
+
+  // Fade/slide the "Tap to open" block in ~0.8s after load
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      tapBlock.classList.add('show');
+    }, 800);
+  });
+
+  let opened = false;
+
+  function openEnvelope(){
+    if(opened) return;
+    opened = true;
+
+    // Fade out envelope overlay
+    overlay.classList.add('hide-overlay');
+    setTimeout(function(){
+      overlay.style.display = 'none';
+    }, 1400);
+
+    // Show + play video
+    videoContainer.classList.add('show-video');
+    introVideo.play().catch(function(){});
+
+    // Start background audio at the same moment
+    audio.volume = 1;
+    audio.play().catch(function(){});
+  }
+
+  overlay.addEventListener('click', openEnvelope);
+  overlay.addEventListener('touchstart', openEnvelope);
+
+  // Fade out video near its end
+  introVideo.addEventListener('timeupdate', function(){
+    if(introVideo.duration && (introVideo.duration - introVideo.currentTime) < 0.8){
+      hideVideo();
+    }
+  });
+
+  // Skip immediately to content if video fails
+  introVideo.addEventListener('error', function(){
+    videoContainer.style.transition = 'none';
+    hideVideo(true);
+  });
+
+  let videoHidden = false;
+  function hideVideo(immediate){
+    if(videoHidden) return;
+    videoHidden = true;
+
+    if(immediate){
+      videoContainer.classList.remove('show-video');
+      videoContainer.style.display = 'none';
+      revealAudioButton();
+      return;
+    }
+
+    videoContainer.classList.remove('show-video');
+    setTimeout(function(){
+      videoContainer.style.display = 'none';
+    }, 1400);
+  }
+
+  introVideo.addEventListener('ended', function(){
+    hideVideo();
+    revealAudioButton();
+  });
+
+  function revealAudioButton(){
+    audioBtn.classList.add('visible');
+  }
+
+  // Audio button toggle
+  const iconPause = document.getElementById('iconPause');
+  const iconPlay = document.getElementById('iconPlay');
+  let playing = true;
+
+  audioBtn.addEventListener('click', function(){
+    if(playing){
+      audio.pause();
+      iconPause.style.display = 'none';
+      iconPlay.style.display = 'block';
+    } else {
+      audio.play().catch(function(){});
+      iconPause.style.display = 'block';
+      iconPlay.style.display = 'none';
+    }
+    playing = !playing;
+  });
+})();
+
+/* ================================================================
+   JS BLOCK 2: COUNTDOWN
+================================================================ */
+(function(){
+  const target = new Date('August 5, 2026 19:00:00');
+  const container = document.getElementById('countdownContainer');
+
+  const elDays = document.getElementById('cd-days');
+  const elHours = document.getElementById('cd-hours');
+  const elMinutes = document.getElementById('cd-minutes');
+  const elSeconds = document.getElementById('cd-seconds');
+
+  function pad(n){
+    return String(n).padStart(2, '0');
+  }
+
+  function tick(){
+    const now = new Date();
+    const diff = target.getTime() - now.getTime();
+
+    if(diff <= 0){
+      container.innerHTML = '<div class="see-you-there">See you there!</div>';
+      clearInterval(timer);
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    elDays.textContent = days;
+    elHours.textContent = pad(hours);
+    elMinutes.textContent = pad(minutes);
+    elSeconds.textContent = pad(seconds);
+  }
+
+  tick();
+  const timer = setInterval(tick, 1000);
+})();
+
+/* ================================================================
+   JS BLOCK 3: SCROLL REVEAL (IntersectionObserver)
+================================================================ */
+(function(){
+  const revealEls = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  revealEls.forEach(function(el){
+    observer.observe(el);
+  });
+})();
+
+/* ================================================================
+   JS BLOCK 4: RSVP FORM / MODAL
+================================================================ */
+(function(){
+  const waxSealBtn = document.getElementById('waxSealBtn');
+  const rsvpModal = document.getElementById('rsvpModal');
+  const modalClose = document.getElementById('modalClose');
+  const rsvpForm = document.getElementById('rsvpForm');
+  const rsvpFormWrap = document.getElementById('rsvpFormWrap');
+  const thankYouMessage = document.getElementById('thankYouMessage');
+  const childrenAttending = document.getElementById('childrenAttending');
+  const childrenNamesWrap = document.getElementById('childrenNamesWrap');
+
+  function openModal(){
+    rsvpModal.classList.add('open');
+  }
+  function closeModal(){
+    rsvpModal.classList.remove('open');
+  }
+
+  waxSealBtn.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  rsvpModal.addEventListener('click', function(e){
+    if(e.target === rsvpModal) closeModal();
+  });
+
+  childrenAttending.addEventListener('change', function(){
+    childrenNamesWrap.style.display = childrenAttending.checked ? 'block' : 'none';
+  });
+
+  // Client-side "submit" — structured so a real backend can be wired in later
+  rsvpForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const formData = {
+      guestName: document.getElementById('guestName').value,
+      attending: rsvpForm.querySelector('input[name="attending"]:checked') ? rsvpForm.querySelector('input[name="attending"]:checked').value : '',
+      guestCount: document.getElementById('guestCount').value,
+      dancingSong: document.getElementById('dancingSong').value,
+      childrenAttending: childrenAttending.checked,
+      childrenNames: document.getElementById('childrenNames').value
+    };
+
+    // Placeholder for a real form backend integration point
+    // e.g. fetch('/api/rsvp', { method: 'POST', body: JSON.stringify(formData) })
+
+    rsvpFormWrap.style.display = 'none';
+    thankYouMessage.style.display = 'block';
+  });
+})();
+</script>
+
+</body>
+</html>
